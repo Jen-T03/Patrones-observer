@@ -60,11 +60,20 @@ func _on_object_missed():
 		_game_over()
 
 func _game_over():
-	$SpawnTimer.stop()
+	$SpawnTimer.stop() 
 	get_tree().paused = true
+	
+	if has_node("Player"):
+		$Player.process_mode = PROCESS_MODE_DISABLED
+	
+	for nodo in get_children():
+		if nodo.is_in_group("objects") or nodo.has_signal("missed"):
+			nodo.process_mode = PROCESS_MODE_DISABLED
+
 	if lives < 0:
 		lives = 0
 		$HUD/LivesLabel.text = "Lives: %d" % lives
+
 	$HUD/MessageLabel.text = "GAME OVER\nScore: %d\nPress Enter to restart" % score
 	$HUD/MessageLabel.show()
 
